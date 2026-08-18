@@ -1,0 +1,6 @@
+{
+  "name": "Canal 9 Litoral",
+  "description": "Portal digital moderno y streaming en vivo de Canal 9 Litoral. Toda la actualidad de Parana, Entre Rios y el pais en un solo lugar con cotizaciones, clima y programacion interactiva.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

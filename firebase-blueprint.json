@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "A news article published on the portal",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "views": { "type": "integer" },
+        "isFeatured": { "type": "boolean" },
+        "isHero": { "type": "boolean" },
+        "videoUrl": { "type": "string" },
+        "author": { "type": "string" },
+        "readTime": { "type": "string" },
+        "seoKeywords": { "type": "string" },
+        "seoDescription": { "type": "string" }
+      },
+      "required": ["id", "title", "content", "category", "date"]
+    },
+    "Quote": {
+      "title": "Quote",
+      "description": "Financial market exchange rate or value",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "value": { "type": "string" },
+        "change": { "type": "string" },
+        "changePercent": { "type": "string" },
+        "symbol": { "type": "string" },
+        "up": { "type": "boolean" }
+      },
+      "required": ["name", "value", "change"]
+    },
+    "WeatherData": {
+      "title": "WeatherData",
+      "description": "Current weather data and external forecast",
+      "type": "object",
+      "properties": {
+        "temp": { "type": "number" },
+        "status": { "type": "string" },
+        "icon": { "type": "string" },
+        "humidity": { "type": "string" },
+        "wind": { "type": "string" },
+        "city": { "type": "string" }
+      },
+      "required": ["temp", "status", "city"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A contact submission by a reader",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "message", "timestamp"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A message sent in the live streaming chat",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "isSystem": { "type": "boolean" },
+        "isAI": { "type": "boolean" }
+      },
+      "required": ["id", "user", "text", "timestamp"]
+    },
+    "LiveProgram": {
+      "title": "LiveProgram",
+      "description": "Television show program details in scheduling",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "host": { "type": "string" },
+        "time": { "type": "string" },
+        "days": { "type": "string" },
+        "image": { "type": "string" },
+        "current": { "type": "boolean" },
+        "description": { "type": "string" },
+        "destinationUrl": { "type": "string" }
+      },
+      "required": ["id", "title", "host", "time", "days", "image", "current", "description"]
+    },
+    "TeacherConductor": {
+      "title": "TeacherConductor",
+      "description": "Information and biography about air host/periodist/conductor",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "program": { "type": "string" },
+        "image": { "type": "string" },
+        "bio": { "type": "string" }
+      },
+      "required": ["id", "name", "role", "program", "image", "bio"]
+    }
+  },
+  "firestore": {
+    "/news/{newsId}": {
+      "schema": "Article",
+      "description": "Collection of all published news and slider articles"
+    },
+    "/quotes/{quoteId}": {
+      "schema": "Quote",
+      "description": "Individual documents representing currency rates and indicators"
+    },
+    "/weather/current": {
+      "schema": "WeatherData",
+      "description": "Document holding the real-time weather and forecast structure of Paraná"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Submissions and requests from viewers"
+    },
+    "/chat_messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Interactive chat messages database"
+    },
+    "/programs/{programId}": {
+      "schema": "LiveProgram",
+      "description": "Scheduling and active program grid"
+    },
+    "/conductors/{conductorId}": {
+      "schema": "TeacherConductor",
+      "description": "Host/presenter and core personnel detailed records"
+    }
+  }
+}
